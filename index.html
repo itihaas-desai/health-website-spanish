@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HealthyLiving — Bienestar diario</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --accent-1:#2e8b57;
+    --accent-2:#1ca9c9;
+    --accent-3:#7fd1ae;
+    --muted:#6b7280;
+    --bg:#fefefe;
+    --card:#ffffff;
+    --radius:12px;
+  }
+  *{box-sizing:border-box; transition: all .3s ease;}
+  body{
+    margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:var(--bg); color:#111;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  header{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(90deg,#e7f8f1,#f0fdfd);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid #e6f4ef;
+  }
+  .container{max-width:1100px; margin:0 auto; padding:20px;}
+  .nav{display:flex; align-items:center; gap:18px; justify-content:space-between;}
+  .brand{display:flex;align-items:center; gap:12px;}
+  .logo {
+    width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+    color:white;font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(46,139,87,0.18);
+  }
+  .sitename{font-weight:700;font-size:18px;color:var(--accent-1);}
+  nav ul{display:flex; gap:12px; list-style:none; margin:0; padding:0;}
+  nav a{padding:8px 12px; border-radius:8px; text-decoration:none; color:var(--muted); font-weight:600;}
+  nav a:hover{background:#e7f8f1; color:#0f1720}
+
+  /* Hero */
+  .hero{display:flex; align-items:center; gap:28px; padding:36px 0;}
+  .hero-left{flex:1}
+  .hero-right{width:300px}
+  .hero h1{font-size:34px; margin:0 0 8px; color:#045f4b}
+  .hero p{color:var(--muted); margin:0 0 18px}
+  .cta{display:inline-flex; gap:10px; align-items:center; padding:10px 14px; border-radius:10px;
+    background:linear-gradient(90deg,#2e8b57,#1ca9c9); color:white; font-weight:700; text-decoration:none;
+    box-shadow:0 4px 10px rgba(46,139,87,0.2);}
+  .cta:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(28,169,201,0.3);}
+
+  /* Categories */
+  .cats{display:flex; gap:12px; margin-top:18px;}
+  .cat{
+    flex:1; background:var(--card); border-radius:12px; padding:14px; display:flex; gap:12px; align-items:center; cursor:pointer;
+    box-shadow:0 6px 18px rgba(16,24,40,0.04);
+  }
+  .cat:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(16,24,40,0.08);}
+  .icon-wrap{width:48px;height:48px;border-radius:10px; display:grid; place-items:center;}
+  .icon-wrap svg{width:26px;height:26px;fill:white;}
+  .cat h4{margin:0;font-size:16px}
+  .cat p{margin:0;color:var(--muted); font-size:13px}
+
+  section{padding:28px 0; border-top:1px solid #f0f0f0;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+  .card{background:white;border-radius:12px;padding:18px; box-shadow:0 6px 18px rgba(15,23,42,0.05); border:1px solid #f4f4f4}
+  .card:hover{transform:translateY(-4px); box-shadow:0 10px 24px rgba(15,23,42,0.08);}
+  .small{font-size:13px; color:var(--muted)}
+  .post-title{font-weight:700; margin:8px 0 6px}
+  .btn{display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700;background:#e7f8f1;color:#045f4b;}
+  .btn:hover{background:linear-gradient(90deg,#2e8b57,#1ca9c9);color:white;}
+
+  /* Section Backgrounds */
+  #nutrition{background:linear-gradient(180deg,#e9f9f1,#fefefe);}
+  #fitness{background:linear-gradient(180deg,#e6f8fb,#ffffff);}
+  #mindfulness{background:linear-gradient(180deg,#f0f9f9,#ffffff);}
+  #blog{background:linear-gradient(180deg,#f8fcf9,#ffffff);}
+  #contact{background:linear-gradient(180deg,#eafaf3,#ffffff);}
+
+  #backTop{
+    position:fixed; right:20px; bottom:22px; z-index:80;
+    width:48px;height:48px;border-radius:14px; display:grid; place-items:center; cursor:pointer;
+    box-shadow:0 10px 28px rgba(15,23,42,0.15);
+    background:linear-gradient(135deg,#2e8b57,#1ca9c9); color:white; border:0; outline:0;
+  }
+  #backTop:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(28,169,201,0.3);}
+
+  footer{padding:36px 0; border-top:1px solid #e6f4ef; color:var(--muted);
+    background:linear-gradient(90deg,#f0fdfd,#e7f8f1);}
+  .flex{display:flex; gap:12px; align-items:center; justify-content:space-between;}
+
+  @media (max-width:760px){
+    .hero{flex-direction:column}
+    .hero-right{width:100%}
+    nav ul{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">HL</div>
+      <div>
+        <div class="sitename">HealthyLiving</div>
+        <div class="small">Bienestar diario</div>
+      </div>
+    </div>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#home">Inicio</a></li>
+        <li><a href="#nutrition">Nutrición</a></li>
+        <li><a href="#fitness">Fitness</a></li>
+        <li><a href="#mindfulness">Mindfulness</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="home">
+  <div class="hero">
+    <div class="hero-left">
+      <h1>Pequeños hábitos. Gran bienestar.</h1>
+      <p>Guías breves y prácticas sobre nutrición, fitness y vida consciente — pensadas para personas ocupadas.</p>
+      <a class="cta" href="#nutrition">Explorar nutrición</a>
+
+      <div class="cats">
+        <div class="cat" onclick="scrollToId('nutrition')">
+          <div class="icon-wrap" style="background:linear-gradient(135deg,#5dbb89,#2e8b57)">
+            <svg viewBox="0 0 24 24"><path d="M12 2C10.07 2 8.28 3.05 7.38 4.76L6.06 7.3C5.22 8.84 4 10.23 4 12c0 3.31 2.69 6 6 6s6-2.69 6-6c0-1.77-1.22-3.16-2.06-4.7L13.62 4.76C12.72 3.05 10.93 2 9 2z"/></svg>
+          </div>
+          <div><h4>Nutrición</h4><p>Recetas, planes & consejos</p></div>
+        </div>
+
+        <div class="cat" onclick="scrollToId('fitness')">
+          <div class="icon-wrap" style="background:linear-gradient(135deg,#68c4dc,#1ca9c9)">
+            <svg viewBox="0 0 24 24"><path d="M13 2l-1 2-2 1 2 2-1 2 2-1 2 1-1-2 2-2-2-1-1-2zM4 13l1 4h2l1-3h2l1 3h2l1-4-3-3H7l-3 3zM17 13l-1 4h2l1-3h2l1 3h2l-1-4-3-3h-1l-3 3z"/></svg>
+          </div>
+          <div><h4>Fitness</h4><p>Ejercicios & planes de progreso</p></div>
+        </div>
+
+        <div class="cat" onclick="scrollToId('mindfulness')">
+          <div class="icon-wrap" style="background:linear-gradient(135deg,#88d1cf,#0fa3b1)">
+            <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 018 8 8 8 0 01-8 8 8 8 0 010-16zm0 3a5 5 0 100 10 5 5 0 000-10z"/></svg>
+          </div>
+          <div><h4>Mindfulness</h4><p>Meditación & alivio del estrés</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="card">
+        <div class="small">Destacado</div>
+        <div class="post-title">3 rutinas rápidas matutinas para un día tranquilo</div>
+        <p class="small">Despierta suavemente con pasos simples — sin necesidad de equipo.</p>
+        <div style="margin-top:12px"><a class="btn" href="#blog">Leer</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nutrition -->
+  <section id="nutrition" aria-labelledby="nutritionHeading">
+    <h2 id="nutritionHeading">Nutrición</h2>
+    <p class="small">Recetas simples e ideas de comidas equilibradas.</p>
+    <div class="grid">
+      <article class="card"><div class="small">Receta</div><div class="post-title">Avena nocturna — Potenciador de frutos rojos</div><p class="small">Preparación 5 min. Rica en fibra & portátil.</p></article>
+      <article class="card"><div class="small">Guía</div><div class="post-title">Equilibrio del plato para días ocupados</div><p class="small">Cómo crear un plato satisfactorio sin complicaciones.</p></article>
+      <article class="card"><div class="small">Consejo</div><div class="post-title">Hidratación fácil</div><p class="small">Pequeños cambios para beber más agua durante el día.</p></article>
+    </div>
+  </section>
+
+  <!-- Fitness -->
+  <section id="fitness" aria-labelledby="fitnessHeading">
+    <h2 id="fitnessHeading">Fitness</h2>
+    <p class="small">Ejercicios cortos y rutinas de movilidad.</p>
+    <div class="grid">
+      <div class="card"><div class="small">Plan</div><div class="post-title">12 min Cuerpo completo</div><p class="small">Sin equipo, hazlo en cualquier lugar.</p></div>
+      <div class="card"><div class="small">Cómo</div><div class="post-title">Estiramientos en el escritorio</div><p class="small">Alivio rápido de tensiones laborales.</p></div>
+      <div class="card"><div class="small">Programa</div><div class="post-title">Fuerza para principiantes</div><p class="small">3 sesiones / semana.</p></div>
+    </div>
+  </section>
+
+  <!-- Mindfulness -->
+  <section id="mindfulness" aria-labelledby="mindHeading">
+    <h2 id="mindHeading">Mindfulness</h2>
+    <p class="small">Prácticas guiadas para reducir estrés y mejorar la concentración.</p>
+    <div class="grid">
+      <div class="card"><div class="small">Práctica</div><div class="post-title">Anclaje de respiración 5 min</div><p class="small">Calma tu mente rápidamente.</p></div>
+      <div class="card"><div class="small">Artículo</div><div class="post-title">Ritual de preparación para dormir</div><p class="small">Relájate para dormir mejor.</p></div>
+      <div class="card"><div class="small">Consejo</div><div class="post-title">Micro momentos conscientes</div><p class="small">Convierte la rutina en presencia.</p></div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" aria-labelledby="blogHeading">
+    <h2 id="blogHeading">Blog</h2>
+    <p class="small">Últimas publicaciones</p>
+    <div class="grid">
+      <article class="card"><div class="small">Bienestar</div><div class="post-title">Por qué funciona la rutina</div><p class="small">Los pequeños pasos se acumulan.</p></article>
+      <article class="card"><div class="small">Receta</div><div class="post-title">Smoothie verde de 3 maneras</div><p class="small">Saludable & delicioso.</p></article>
+      <article class="card"><div class="small">Fitness</div><div class="post-title">Camina hacia el bienestar</div><p class="small">Pasos simples para crear hábitos.</p></article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contactHeading">
+    <h2 id="contactHeading">Contacto</h2>
+    <p class="small">Este formulario es una demo — envío no funcional.</p>
+    <div style="max-width:720px;">
+      <form onsubmit="event.preventDefault(); alert('Contacto demo — sin envío');" style="display:grid; gap:10px;">
+        <input placeholder="Tu nombre" style="padding:12px; border-radius:8px; border:1px solid #eee" />
+        <input placeholder="Email" style="padding:12px; border-radius:8px; border:1px solid #eee" />
+        <textarea placeholder="Mensaje" style="padding:12px; border-radius:8px; border:1px solid #eee" rows="5"></textarea>
+        <button class="btn" type="submit">Enviar (Demo)</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="flex">
+      <div>
+        <div style="font-weight:700;color:var(--accent-1)">HealthyLiving</div>
+        <div class="small">Sitio demo no comercial</div>
+      </div>
+      <div class="small">© HealthyLiving — Demo</div>
+    </div>
+  </footer>
+</main>
+
+<button id="backTop" title="Volver arriba" onclick="scrollToTop()">↑</button>
+
+<script>
+  function scrollToId(id){
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+  document.addEventListener('keydown',function(e){
+    if(e.key.toLowerCase()==='t') scrollToTop();
+  });
+</script>
+</body>
+</html>
